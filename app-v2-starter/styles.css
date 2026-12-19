@@ -161,3 +161,16 @@ h1 small {
 .edited {
   color: #92400e;
 }
+
+
+.star {
+  font-size: 24px;
+  color: #f5a623;   
+  cursor: pointer;  
+  display: inline-block;  
+  transition: transform 0.2s;
+}
+
+.star:hover {
+  transform: scale(1.2); 
+}

@@ -30,5 +30,10 @@ function sendJson(path, method, body, key) {
     headers["X-Post-Key"] = key;
   }
 
-  return request(path, { method, headers, body: JSON.stringify(body) });
+  return request(path, 
+    { 
+     method,
+     headers,
+     body: JSON.stringify(body) 
+    });
 }

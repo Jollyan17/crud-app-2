@@ -28,6 +28,9 @@ async function submitForm(event) {
   }
 }
 
+
+
+
 function startEdit(post) {
   editingId = post.id;
   formTitle.textContent = "Edit post";
@@ -39,8 +42,11 @@ function startEdit(post) {
   titleInput.value = post.title;
   textInput.value = post.text;
   // TODO Step 6: call updateTextCount()
+  updateTextCount();
   titleInput.focus();
 }
+
+
 
 function resetForm() {
   editingId = null;
@@ -53,10 +59,13 @@ function resetForm() {
   titleInput.value = "";
   textInput.value = "";
   formMessage.textContent = "";
+  updateTextCount();
+
   // TODO Step 6: call updateTextCount()
 }
 
 function updateTextCount() {
+  textCount.textContent = `${textInput.value.length} / ${textInput.maxLength}`;
   // TODO: textCount.textContent = "120 / 500" (the length of the text and textInput.maxLength)
 }
 
