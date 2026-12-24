@@ -5,13 +5,14 @@ const API = "https://class-news-api.potatai123.workers.dev";
 function getKeys() {
   return JSON.parse(localStorage.getItem("newsKeys") || "{}");
 }
+///////////     ///////////////    ////////////////
 
 function saveKey(id, key) {
   const keys = getKeys();
   keys[id] = key;
   localStorage.setItem("newsKeys", JSON.stringify(keys));
 }
-
+///////////     ///////////////    ////////////////
 async function request(path, options) {
   const response = await fetch(API + path, options);
   const data = await response.json();
@@ -22,7 +23,7 @@ async function request(path, options) {
 
   return data;
 }
-
+///////////     ///////////////    ////////////////
 function sendJson(path, method, body, key) {
   const headers = { "Content-Type": "application/json" };
 

@@ -174,3 +174,68 @@ h1 small {
 .star:hover {
   transform: scale(1.2); 
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* html {
+  background: #f3f4f6;
+}
+
+html.dark {
+  filter: invert(1) hue-rotate(180deg);
+}
+
+html.dark .star {
+  filter: invert(1) hue-rotate(180deg);
+}
+
+#darkBtn {
+  position: fixed;
+  top: 15px;
+  right: 15px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+#toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #16a34a;
+  color: white;
+  padding: 10px 18px;
+  border-radius: 8px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+
+#toast.show {
+  opacity: 1;
+}
+
+textarea.warning {
+  border: 2px solid red;
+} */

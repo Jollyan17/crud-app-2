@@ -27,9 +27,7 @@ async function submitForm(event) {
     submitButton.disabled = false;
   }
 }
-
-
-
+///////////     ///////////////    ////////////////
 
 function startEdit(post) {
   editingId = post.id;
@@ -41,11 +39,11 @@ function startEdit(post) {
   authorInput.value = post.author;
   titleInput.value = post.title;
   textInput.value = post.text;
-  // TODO Step 6: call updateTextCount()
-  updateTextCount();
+  
+  updateTextCount();  // TODO Step 6: call updateTextCount()
   titleInput.focus();
 }
-
+///////////     ///////////////    ////////////////
 
 
 function resetForm() {
@@ -61,14 +59,14 @@ function resetForm() {
   formMessage.textContent = "";
   updateTextCount();
 
-  // TODO Step 6: call updateTextCount()
 }
+///////////     ///////////////    ////////////////
 
-function updateTextCount() {
-  textCount.textContent = `${textInput.value.length} / ${textInput.maxLength}`;
-  // TODO: textCount.textContent = "120 / 500" (the length of the text and textInput.maxLength)
-}
+ function updateTextCount() {
+   textCount.textContent = `${textInput.value.length} / ${textInput.maxLength}`;
+ }
 
+///////////     ///////////////    ////////////////
 async function renamePost(post) {
   const title = prompt("New title:", post.title);
 
@@ -83,7 +81,7 @@ async function renamePost(post) {
     showError(error.message);
   }
 }
-
+///////////     ///////////////    ////////////////
 async function deletePost(id) {
   if (!confirm("Delete this post?")) {
     return;

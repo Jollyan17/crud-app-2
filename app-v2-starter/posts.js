@@ -14,7 +14,7 @@ function createButton(text, className, onClick) {
   return button;
 }
 
-//////////////////////////////////////////////////
+/////////////  //////////////////  ///////////////////
 function getRatings() {
   return JSON.parse(localStorage.getItem("ratings")) || {};
 }
@@ -25,6 +25,7 @@ function saveRating(postId, stars) {
   localStorage.setItem("ratings", JSON.stringify(ratings));
 }
 
+/////////////  //////////////////  ///////////////////
 function createStars(post) {
   const box = document.createElement("div");
   box.className = "stars";
@@ -37,7 +38,7 @@ function createStars(post) {
     star.className = "star";
 
     star.addEventListener("click", () => {
-      saveRating(post.id, i);
+      saveRating(post.id, i === current ? 0 : i);     //saveRating(post.id, i);
       showPosts();
     });
 
@@ -52,8 +53,6 @@ function createPost(post) {
   const item = document.createElement("li");
   const date = new Date(post.createdAt).toLocaleString();
   const info = createElement("small", post.author + " · " + date);
-
-////////////    ///////////     /////////////
   
 if (post.updatedAt !== post.createdAt){
   const editedSpan = createElement("span", " . edited");
@@ -61,17 +60,13 @@ if (post.updatedAt !== post.createdAt){
   info.append(editedSpan);
 }
 
-////////////    ///////////     /////////////
-
 item.append(
   createElement("h3", post.title),
   createElement("p", post.text),
   info,
   createStars(post) 
 );
-
 ////////////    ///////////     /////////////
-
   if (getKeys()[post.id]) {
     const actions = document.createElement("div");
     actions.className = "actions";
@@ -82,7 +77,6 @@ item.append(
     );
     item.append(actions);
   }
-
   return item;
 }
 ///////////////////////////////////////////////////////////////////////
@@ -123,7 +117,10 @@ if (sortSelect.value ==='newest')
   {
   posts.sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt));
 }
-
+else if (sortSelect.value === "rating") {
+  // المنشور اللي له نجوم أكثر يطلع أول (إذا ما له تقييم نعتبره 0)
+  posts.sort((a, b) => (getRatings()[b.id] || 0) - (getRatings()[a.id] || 0)); // تنازلي من الاكبر 
+}
 //////////////     //////////////     /////////////
 
 if (mineInput.checked)  // just mine 
