@@ -8,7 +8,7 @@ function createElement(tag, text) {
 
 function createButton(text, className, onClick) {
   const button = createElement("button", text);
-  button.type = "button";
+  button.type = "button"; 
   button.className = className;
   button.addEventListener("click", onClick);
   return button;
@@ -91,7 +91,7 @@ function renderPosts(posts) {
   } else if (posts.length === 0) {
     statusBox.textContent = "No posts match your filters.";
   }
-countBox.textCount = allPosts.length? `Showing ${posts.length} of ${allPosts.length}` : '';
+countBox.textContent = allPosts.length? `Showing ${posts.length} of ${allPosts.length}` : '';
 
   // TODO Step 3: set countBox.textContent to "Showing 3 of 12 posts".
   // 3 is posts.length, 12 is allPosts.length. If allPosts is empty, use "".
@@ -118,7 +118,7 @@ if (sortSelect.value ==='newest')
   posts.sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt));
 }
 else if (sortSelect.value === "rating") {
-  // المنشور اللي له نجوم أكثر يطلع أول (إذا ما له تقييم نعتبره 0)
+
   posts.sort((a, b) => (getRatings()[b.id] || 0) - (getRatings()[a.id] || 0)); // تنازلي من الاكبر 
 }
 //////////////     //////////////     /////////////
